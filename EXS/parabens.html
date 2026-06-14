@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXS — Parabéns!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(180deg, #0a1628 0%, #05080f 100%);
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    animation: fadeUp 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Confetti emoji animado */
+  .trophy {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 20px;
+    animation: bounce 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s both;
+  }
+  @keyframes bounce {
+    from { opacity: 0; transform: scale(0.4); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .badge-live {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #07271a; border: 1.5px solid #155534;
+    border-radius: 99px; padding: 6px 16px;
+    font-size: 11px; font-weight: 700; color: #2ecc71;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    background: #2ecc71; border-radius: 50%;
+    animation: pulse 1.4s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+  h1 {
+    font-size: 30px; font-weight: 900; color: #fff;
+    line-height: 1.2; margin-bottom: 8px;
+  }
+  h1 span { color: #2ecc71; }
+
+  .subtitle {
+    font-size: 14px; color: #6a8caa;
+    margin-bottom: 28px; line-height: 1.6;
+  }
+
+  /* Caixa do saldo */
+  .balance-box {
+    background: #0d1b2e;
+    border: 1.5px solid #1a2e4a;
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .balance-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #2ecc71, #1a9954);
+  }
+  .balance-label {
+    font-size: 11px; color: #4a7aaa; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .balance-amount {
+    font-size: 44px; font-weight: 900; color: #2ecc71;
+    letter-spacing: -2px; line-height: 1;
+    margin-bottom: 4px;
+  }
+  .balance-usd {
+    font-size: 16px; color: #4a7aaa; font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .balance-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #07111f; border: 1px solid #1a2e4a;
+    border-radius: 10px; padding: 10px 14px;
+  }
+  .balance-row-label { font-size: 12px; color: #4a7aaa; }
+  .balance-row-value { font-size: 13px; font-weight: 700; color: #fff; }
+
+  /* Mensagem de instrução */
+  .instruction-box {
+    background: #07111f;
+    border: 1.5px solid #1a2e4a;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .instruction-icon {
+    font-size: 26px; flex-shrink: 0; margin-top: 2px;
+  }
+  .instruction-title {
+    font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 5px;
+  }
+  .instruction-text {
+    font-size: 13px; color: #6a8caa; line-height: 1.55;
+  }
+  .instruction-text strong { color: #2a8fff; }
+
+  /* Botão principal */
+  .btn-watch {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 20px;
+    background: linear-gradient(135deg, #1a7aff 0%, #0a4fd4 100%);
+    color: #fff; font-size: 17px; font-weight: 900;
+    border: none; border-radius: 16px; cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 32px rgba(26,122,255,0.45);
+    transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    text-decoration: none;
+    margin-bottom: 14px;
+  }
+  .btn-watch:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(26,122,255,0.55);
+  }
+  .btn-watch:active { transform: translateY(1px); }
+
+  .play-circle {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .note {
+    font-size: 11px; color: #2a4a6a; line-height: 1.6;
+  }
+  .note span { color: #1a6aff; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <span class="trophy">🏆</span>
+
+  <div class="badge-live">
+    <span class="dot"></span>
+    Saque Disponível
+  </div>
+
+  <h1>Parabéns!<br>Você ganhou<br><span>6.500 MT</span></h1>
+  <p class="subtitle">O seu saldo foi apurado com sucesso<br>e está pronto para ser sacado.</p>
+
+  <!-- Caixa do saldo -->
+  <div class="balance-box">
+    <div class="balance-label">💰 Saldo acumulado</div>
+    <div class="balance-amount">6.500 MT</div>
+    <div class="balance-usd">≈ $312.00 USD</div>
+    <div class="balance-row">
+      <span class="balance-row-label">Método de saque</span>
+      <span class="balance-row-value">M-Pesa / Emola ✅</span>
+    </div>
+  </div>
+
+  <!-- Instrução -->
+  <div class="instruction-box">
+    <span class="instruction-icon">🎬</span>
+    <div>
+      <div class="instruction-title">Para finalizar o seu saque:</div>
+      <div class="instruction-text">
+        Assista ao vídeo de instruções para <strong>desbloquear</strong> o seu saldo e receber o valor directamente no seu M-Pesa ou Emola. É rápido e gratuito.
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão CTA -->
+  <a class="btn-watch" href="pagina_vendas.html">
+    <span class="play-circle">▶</span>
+    ASSISTIR O VÍDEO AGORA
+  </a>
+
+  <p class="note">🔒 O seu saldo está reservado. <span>Disponível por tempo limitado.</span></p>
+
+</div>
+
+</body>
+</html>

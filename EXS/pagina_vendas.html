@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Exclusivo - EXS</title>
+    
+    <!-- Fonte Inter para um estilo limpo e premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tailwind para a identidade visual EXS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'exs-red': '#C00000',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos adicionais para transições ultra suaves de popups */
+        .popup-enter {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .popup-leave {
+            transform: translateY(150%);
+            opacity: 0;
+        }
+        .transition-popup {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- 1. TOPO DA PÁGINA: Barra de Atenção e Cronómetro de 23 minutos -->
+    <div class="bg-exs-red text-white text-center py-2.5 px-4 shadow-md w-full relative z-10">
+        <div class="max-w-3xl mx-auto flex flex-col items-center justify-center">
+            <span class="text-[10px] sm:text-xs font-bold tracking-wider uppercase mb-1 flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-yellow-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                ASSISTA ANTES QUE DESAPAREÇA EM:
+            </span>
+            <span id="countdown" class="text-xl sm:text-2xl font-black tracking-widest bg-black/25 px-3 py-0.5 rounded shadow-inner">
+                23:00
+            </span>
+        </div>
+    </div>
+
+    <!-- 2. HEADLINE: Imagem de alta conversão -->
+    <header class="w-full max-w-3xl mx-auto mt-4 px-2 sm:px-4 flex justify-center">
+        <img 
+            src="https://i.postimg.cc/2yQXXvMS/Copia-de-Inserir-um-subtitulo.png" 
+            alt="Headline de Alta Conversão EXS" 
+            class="w-full h-auto object-contain rounded-lg shadow-sm"
+        >
+    </header>
+
+    <!-- VÍDEO VTURB -->
+    <section class="w-full max-w-3xl mx-auto px-2 sm:px-4 mt-4">
+        <vturb-smartplayer id="vid-6a2edd29cb24c10a1f6ef574" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer>
+        <script type="text/javascript">
+            var s=document.createElement("script");
+            s.src="https://scripts.converteai.net/2552f184-6fa6-4a9d-a31d-14c61dbfa691/players/6a2edd29cb24c10a1f6ef574/v4/player.js",
+            s.async=!0,document.head.appendChild(s);
+        </script>
+    </section>
+
+    <!-- 3. MINI PERFIL EXS (315 USD bloqueados - Estilo bancário moderno) -->
+    <!-- Adicionada margem inferior de 16 (mb-16) para garantir espaçamento elegante até ao fundo da página -->
+    <section class="w-full max-w-md mx-auto px-4 mt-2 mb-16">
+        <div class="bg-white border border-gray-100 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-3.5 flex flex-col gap-3 relative overflow-hidden">
+            <!-- Barra premium superior -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-exs-red"></div>
+            
+            <div class="flex items-center gap-3">
+                <!-- Imagem de Perfil do Utilizador -->
+                <img 
+                    src="https://i.postimg.cc/L52V5WCG/Chat-GPT-Image-23-05-2026-09-49-32.png" 
+                    alt="Perfil do Utilizador EXS" 
+                    class="w-12 h-12 rounded-full object-cover border-2 border-exs-red/10 shadow-sm flex-shrink-0"
+                >
+                
+                <!-- Informações do Perfil Compacto -->
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs sm:text-sm font-extrabold text-gray-900 truncate">Conta EXS</h3>
+                        <span class="inline-flex items-center text-[10px] sm:text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full border border-green-100">
+                            <span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1 animate-pulse"></span>
+                            Conta Ativa
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-baseline gap-1 mt-0.5">
+                        <span class="text-[11px] text-gray-400 font-medium">💰 Saldo disponível:</span>
+                        <span class="text-base sm:text-lg font-black text-gray-900 tracking-tight">315 USD</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-1 mt-0.5">
+                        <span class="text-[11px] text-gray-400">🔒 Estado:</span>
+                        <span class="text-[10px] font-extrabold text-exs-red bg-red-50 px-1.5 py-0.5 rounded tracking-wide border border-red-100 uppercase">
+                            Bloqueado
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Divisor e Mensagem de Suporte Otimizada -->
+            <div class="border-t border-gray-50 pt-2">
+                <p class="text-center text-[10.5px] sm:text-xs text-emerald-600 font-semibold leading-tight">
+                    "O seu saldo está reservado e pronto: SAQUE VIA MPESA OU EMOLA."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. NOTIFICAÇÕES DE PROVA SOCIAL (Canto inferior esquerdo) -->
+    <div 
+        id="social-popup" 
+        class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 transition-popup popup-leave bg-white rounded-xl shadow-[0_10px_35px_-8px_rgba(0,0,0,0.25)] border border-gray-100 p-3 sm:p-4 max-w-[280px] sm:max-w-[310px] flex items-center gap-3"
+    >
+        <div class="flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 bg-green-50 rounded-full flex items-center justify-center border border-green-100">
+            <span class="text-green-600 text-base sm:text-lg">✅</span>
+        </div>
+        <div>
+            <p class="text-xs sm:text-sm text-gray-800 font-medium leading-tight">
+                <span id="popup-name" class="font-bold text-gray-900">Alguém</span> acabou de aceder ao <span class="font-bold text-exs-red">EXS</span>
+            </p>
+            <p class="text-[10px] sm:text-xs text-gray-400 mt-0.5">Neste momento</p>
+        </div>
+    </div>
+
+    <!-- Scripts Funcionais da Página -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- CRONÓMETRO REGRESSIVO ---
+            let timeInSeconds = 23 * 60; // 23 minutos em segundos
+            const timerElement = document.getElementById('countdown');
+            
+            const timerInterval = setInterval(() => {
+                if (timeInSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerElement.innerText = "Oferta encerrada";
+                    timerElement.classList.add("text-sm", "bg-black/50");
+                    return;
+                }
+                
+                timeInSeconds--;
+                
+                // Formatação MM:SS
+                const minutes = Math.floor(timeInSeconds / 60).toString().padStart(2, '0');
+                const seconds = (timeInSeconds % 60).toString().padStart(2, '0');
+                
+                timerElement.innerText = `${minutes}:${seconds}`;
+            }, 1000);
+
+
+            // --- PROVA SOCIAL (POPUPS AUTOMÁTICOS) ---
+            const names = ["Paulo", "Maria", "João", "Carlos", "Ana", "Lucas", "Sofia", "Pedro", "Julia", "Marcos"];
+            const popupElement = document.getElementById('social-popup');
+            const popupNameElement = document.getElementById('popup-name');
+            
+            function triggerSocialProof() {
+                // Seleciona um nome aleatório da lista de prova social
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                popupNameElement.innerText = randomName;
+                
+                // Desliza para dentro do ecrã
+                popupElement.classList.remove('popup-leave');
+                popupElement.classList.add('popup-enter');
+                
+                // Desliza para fora automaticamente após 5 segundos
+                setTimeout(() => {
+                    popupElement.classList.remove('popup-enter');
+                    popupElement.classList.add('popup-leave');
+                }, 5000);
+            }
+
+            // Ativa o primeiro popup rapidamente para capturar a atenção imediata (após 3 segundos)
+            setTimeout(() => {
+                triggerSocialProof();
+                
+                // Repete o ciclo exatamente a cada 60 segundos
+                setInterval(() => {
+                    triggerSocialProof();
+                }, 60000);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
